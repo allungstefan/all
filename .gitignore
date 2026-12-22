@@ -1,0 +1,5 @@
+﻿.venv/
+__pycache__/
+*.pyc
+.pdm-python
+src/app_lama.py
