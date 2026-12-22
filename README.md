@@ -112,5 +112,5 @@ Pipeline memakai `ColumnTransformer` (imputasi median & `StandardScaler` untuk n
 
 ## e. Tautan Demo Langsung
 
-- **Repositori GitHub:** [https://github.com/allungstefan/all](https://github.com/allungstefan/all)
-- **Aplikasi Streamlit (Live Demo):** `[Ganti dengan URL Streamlit Community Cloud setelah deploy]`
+- **Repositori GitHub:** https://github.com/allungstefan/all](https://github.com/allungstefan/all
+- **Aplikasi Streamlit (Live Demo):** https://ltfbghvc8exv48duvyqnpu.streamlit.app
