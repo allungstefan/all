@@ -15,53 +15,7 @@ Serangan hama dan penggunaan pestisida yang tidak tepat dapat menurunkan hasil p
 2. Membandingkan kinerja beberapa arsitektur model (XGBoost, Feedforward Neural Network, HistGradientBoosting, dan Soft-Voting Ensemble) pada data dengan ketidakseimbangan kelas (*class imbalance*).
 3. Menerapkan model ke dalam antarmuka web interaktif yang responsif, mendukung prediksi tunggal, prediksi batch CSV, dan visualisasi evaluasi.
 
-## b. Langkah-langkah Instalasi
-
-### Prasyarat
-- Python 3.11 / 3.12 (sesuai `runtime.txt` dan konfigurasi proyek)
-- [PDM](https://pdm-project.org/) atau `pip`
-
-### 1. Clone Repositori
-```bash
-git clone [https://github.com/allungstefan/all.git](https://github.com/allungstefan/all.git)
-cd all
-```
-
-### 2. Pasang Dependensi
-
-**Menggunakan PDM (disarankan):**
-```bash
-pdm install
-```
-
-**Menggunakan `pip` (alternatif):**
-```bash
-python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# Linux/macOS:
-# source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 3. Jalankan Training (Opsional)
-Artefak model sudah tersimpan di folder `src/model/`. Jalankan perintah berikut hanya jika ingin melatih ulang dari awal:
-```bash
-pdm run train
-```
-
-### 4. Jalankan Aplikasi Web (Lokal)
-```bash
-# Dengan PDM:
-pdm run app
-
-# Atau langsung dengan Streamlit:
-streamlit run src/app.py
-```
-
-Aplikasi akan terbuka secara lokal di `http://localhost:8501`.
-
-## c. Deskripsi Model
+## b. Deskripsi Model
 
 ### Pra-pemrosesan & Feature Engineering
 Pipeline memakai `ColumnTransformer` (imputasi median & `StandardScaler` untuk numerik, imputasi modus & `OneHotEncoder` untuk kategorikal) yang hanya di-*fit* pada data latih. Dari 8 fitur asli, ditambahkan fitur rekayasa deterministik:
@@ -81,7 +35,7 @@ Pipeline memakai `ColumnTransformer` (imputasi median & `StandardScaler` untuk n
    - **Mode Standar:** Memakai probabilitas gabungan asli (fokus pada akurasi keseluruhan).
    - **Mode Sensitif Risiko:** Memakai *class multiplier* hasil optimasi *validation set* untuk meningkatkan *Macro F1* pada kelas minoritas (`1` dan `2`).
 
-## d. Hasil dan Analisis
+## c. Hasil dan Analisis
 
 > **Catatan:** Perbarui angka `[Isi]` di tabel berikut dengan hasil aktual dari file `src/model/hasil_evaluasi.json` setelah `pdm run train` selesai dijalankan.
 
@@ -110,7 +64,7 @@ Pipeline memakai `ColumnTransformer` (imputasi median & `StandardScaler` untuk n
 - Feature Importance XGBoost:
   ![Feature Importance XGBoost](src/model/feature_importance_xgb.png)
 
-## e. Tautan Demo Langsung
+## d. Tautan Demo Langsung
 
 - **Repositori GitHub:** https://github.com/allungstefan/all](https://github.com/allungstefan/all
 - **Aplikasi Streamlit (Live Demo):** https://ltfbghvc8exv48duvyqnpu.streamlit.app
